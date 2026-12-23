@@ -7,7 +7,7 @@ main{padding-bottom:24px}article{display:grid;grid-template-columns:minmax(0,1fr
 </style></head><body>
 <header><nav><div class="group"><svg id="logo" viewBox="0 0 42 46"><path fill="#2672ff" d="M2 13L20 23V45L2 34Z"/><path fill="#163dba" d="M22 23L40 13V34L22 45Z"/><path fill="#55c7fa" d="M3 11L21 1L39 11L21 21Z"/><path fill="white" opacity=".6" d="M11 6L30 16L32 15L13 5Z"/></svg><strong>立體探索室</strong></div><div class="group" id="modes"></div><div class="group end"><button id="help"></button><button id="screen"></button></div></nav></header>
 <main><div id="tray"></div><article><section><div class="stage"><canvas id="view" aria-label="拖曳旋轉立體圖形"></canvas><div class="label"><h1></h1><small id="stats"></small></div><div class="tools"></div><div class="tip group"></div></div><div class="bar row"></div></section><aside></aside></article></main>
-<dialog><div class="row"><h2>操作說明</h2><button onclick="this.closest('dialog').close()">關閉</button></div><p>點選上方圖形，或把它拖進畫布。圖形列可左右滑動。在畫布上拖曳能旋轉，按 ＋、－ 調整大小，按回轉圖示恢復視角。</p><p><b>展開圖</b>　點立體或按「展開」，也能用滑桿慢慢攤開。點縮圖可直接切換。虛線表示摺線，立體上的虛線則是被遮住的邊。</p><p><b>剖面圖</b>　選擇切法，再移動切面。橘色區域是剖面，旁邊另有正對剖面的形狀。</p><p><b>平行與垂直</b>　選「面」或「邊」後點圖形。旋轉看看背面有哪些符合條件。</p><a href="./index.html" download="立體探索室.html" style="color:#165bd9">下載單檔離線版</a></dialog>
+<dialog><div class="row"><h2>操作說明</h2><button onclick="this.closest('dialog').close()">關閉</button></div><p>點選上方圖形，或把它拖進畫布。圖形列可左右滑動。在畫布上拖曳能旋轉，按 ＋、－ 調整大小，按回轉圖示恢復視角。</p><p><b>展開圖</b>　點立體或按「展開」，也能用滑桿慢慢攤開。點縮圖可直接切換。正方體也是長方體，長方體也是四角柱。這裡選用不同尺寸的模型來比較。虛線表示摺線，立體上的虛線則是被遮住的邊。</p><p><b>剖面圖</b>　選擇切法，再移動切面。橘色區域是剖面。轉動模型只改變觀看角度。正視圖在同一模型內使用固定比例。</p><p><b>平行與垂直</b>　點選面或直邊。黃是選取，綠是平行，紫是垂直。旋轉看看背面有哪些符合條件。</p><a href="./index.html" download="立體探索室.html" style="color:#165bd9">下載單檔離線版</a></dialog>
 <script>const pi=Math.PI, {cos,sin,abs,sqrt,hypot}=Math,range=n=>Array.from({length:n},(_,i)=>i)
 const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u],len=a=>sqrt(dot(a,a)),unit=a=>mul(a,1/len(a)),avg=a=>mul(a.reduce(add),1/a.length),rot=(p,a,t)=>add(add(mul(p,cos(t)),mul(cross(a,p),sin(t))),mul(a,dot(a,p)*(1-cos(t)))),normal=p=>unit(cross(sub(p[1],p[0]),sub(p[2],p[0])))
 const shapes=[
@@ -86,7 +86,7 @@ if(!pyr){let k=1-t;return [k?sin(u*k)/k:u,y,1+(k?(cos(u*k)-1)/k:0)]}
 let v=u/(L*sin(beta)),d=L*sin(beta)
 return add([0,h/2,0],rot([d*sin(v),-L*cos(beta),d*cos(v)],[1,0,0],ang))}
 let bottom=range(n+1).map(i=>point(i,-h/2)),top=range(n+1).map(i=>point(i,h/2))
-let cap=sign=>range(n).map(i=>add([0,sign*h/2,1],rot([sin(2*pi*i/n),0,cos(2*pi*i/n)-1],[1,0,0],sign*t*(pyr?pi/2-alpha:pi/2))))
+let cap=sign=>range(n).map(i=>add([0,sign*h/2,1],rot([sin(2*pi*i/n),0,cos(2*pi*i/n)-1],[1,0,0],sign*t*(pyr?pi/2+alpha:pi/2))))
 return [cap(-1),...range(n).map(i=>pyr?[bottom[i],bottom[i+1],[0,h/2,0]]:[bottom[i],bottom[i+1],top[i+1],top[i]]),...(pyr?[]:[cap(1)])]
 }
 function clipping(S){
@@ -105,8 +105,9 @@ return {f,points,X,Y,m,d}
 function sectionLabel(a){
 if(!s.n||s.curved&&tilt===0)return '圓形'
 if(s.curved){
-if(tilt===pi/2)return s.pyr?(cut===0?'三角形':'曲線與直線圍成的圖形'):'長方形'
-let base=a.some(p=>abs(p[1]+s.h/2)<1e-6),top=a.some(p=>abs(p[1]-s.h/2)<1e-6)
+if(s.pyr&&a.some(p=>abs(p[1]-s.h/2)<1e-7))return '三角形'
+if(tilt===pi/2)return s.pyr?'曲線與直線圍成的圖形':'長方形'
+let base=a.filter(p=>abs(p[1]+s.h/2)<1e-7).length>1,top=a.filter(p=>abs(p[1]-s.h/2)<1e-7).length>1
 return base||top?'曲線與直線圍成的圖形':'橢圓形'}
 if(a.length===4){let e=a.map((p,i)=>sub(p,a[(i+1)%4])),parallel=i=>len(cross(e[i],e[i+2]))<1e-6
 if(parallel(0)&&parallel(1)){let eq=abs(len(e[0])-len(e[1]))<1e-5;return abs(dot(e[0],e[1]))<1e-5?eq?'正方形':'長方形':eq?'菱形':'平行四邊形'}
@@ -115,7 +116,7 @@ return '〇一二三四五六七八九十'[a.length]+'角形'
 }
 function showSection(C){
 let a=s.n?C.points.map(p=>[dot(p,C.X),dot(p,C.Y)]):range(120).map(i=>mul([cos(i*pi/60),sin(i*pi/60)],sqrt(1-C.d**2)))
-let {center,size}=bounds(a),k=113/Math.max(2.6,...size)
+let {center}=bounds(a),k=113/(s.n?Math.hypot(s.h,2*Math.max(...s.v.map(([x,y,z])=>hypot(x,z)))):2.15)
 $('#cross').innerHTML='<polygon fill="#ffce8c" stroke="#ed771d" stroke-width="2.5" points="'+a.map(p=>add([120,70],mul(sub(p,center),k)).join(',')).join(' ')+'"/>'
 $('#answer').textContent=sectionLabel(C.points)
 }
@@ -141,10 +142,11 @@ function draw(target=cv,S=s,mini=false){
 if(!S)return
 let g=target.getContext('2d'),w=mini?60:target.clientWidth,h=mini?53:target.clientHeight,r=mini?3:Math.min(2,devicePixelRatio)
 target.width=w*r;target.height=h*r;g.scale(r,r)
-let u=mini||mode?0:t,A=mini?-.57:yaw+.6*u+(net?.turn?pi/2:0)*u,P=mini?.43:pitch+(pi/2-.43)*u
-if(S.curved&&u)P=pitch-(.43-(S.pyr?Math.atan(1/S.h):0))*u
+let u=mini||mode?0:t
+const align=(a,b)=>a+Math.atan2(sin(b-a),cos(b-a))*u
+let A=mini?-.57:align(yaw,net?.turn?pi/2:0),P=mini?.43:align(pitch,S.curved?(S.pyr?Math.atan(1/S.h):0):pi/2)
 let trans=([x,y,z])=>{let v=z*cos(A)-x*sin(A);return [x*cos(A)+z*sin(A),v*sin(P)-y*cos(P),v*cos(P)+y*sin(P)]}
-let C=!mini&&mode===1?clipping(S):null,H=palette[shapes[shapes.findIndex(q=>q[0]===S.name)][3]],F=S.n?(u?S.curved?curvedNet():unfold(S,net.tree,u):S.f.map(f=>f.map(i=>S.v[i]))):[],B=S.n?bounds(F.flat().map(trans)):{center:[0,0,0],size:[2,2]}
+let C=!mini&&mode===1?clipping(S):null,H=!mini&&mode?215:palette[shapes[shapes.findIndex(q=>q[0]===S.name)][3]],F=S.n?(u?S.curved?curvedNet():unfold(S,net.tree,u):S.f.map(f=>f.map(i=>S.v[i]))):[],B=S.n?bounds(F.flat().map(trans)):{center:[0,0,0],size:[2,2]}
 let k=mini?Math.min(52/B.size[0],47/B.size[1]):Math.min(w*(u?.84:.73)/B.size[0],(h-(w<550?96:80))*(.77+.16*u)/B.size[1])*zoom
 let x=w/2,y=h/2+(mini?0:w<550?16:6),project=p=>{let [a,b,c]=sub(trans(p),B.center);return [x+k*a,y+k*b,c]}
 function path(q,fill,stroke,width=1.6,dash=[]){
@@ -173,11 +175,12 @@ let faces=(C?C.f:F).map((p,i)=>({q:p.map(project),i,front:u||trans(S.N[i])[2]>1e
 let reveal=!mini&&mode===2&&!edge&&pick>=0
 function paint({q,i}){
 let r=mini||edge?-1:relation(i),N=trans(S.N[i]),light=u?66+14*u:62+N[2]*8-N[0]*15-N[1]*18
-if(i===0||i===S.n+1)light=u?83:83
+if(i===0||i===S.n+1)light=83
+if(!mini&&mode===2&&pick>=0&&r<0)light=86+N[2]*5-N[0]*4
 let gr=g.createLinearGradient(0,y-h*.4,0,y+h*.4)
 for(let j of [0,1])gr.addColorStop(j,'hsl('+H+' 95% '+Math.min(93,light+(j?-6:5))+'%)')
 let side=S.curved&&i>0&&i<=S.n
-g.globalAlpha=reveal&&!S.curved?.78:1
+g.globalAlpha=1
 path(q,marks[r]||gr,side?(marks[r]||gr):ink,side?1:mini?1:1.9)
 g.globalAlpha=1
 if(!mini)hits.push({q,i})
@@ -200,7 +203,7 @@ let next=i===S.n?1:i+1
 if(!u&&(trans(S.N[i])[2]>0)!==(trans(S.N[next])[2]>0)||u&&i===S.n)path(F[i].slice(1,3).map(project),null,ink,mini?1:1.8)
 if(u){let q=F[i].map(project);path(q.slice(0,2),null,ink);if(!S.pyr)path(q.slice(2),null,ink);if(i===1)path([q[0],q.at(-1)],null,ink)}
 }}
-if(u&&!S.curved&&u>.98)for(let e of net.tree){let q=e.w.map(j=>project(F[e.i][S.f[e.i].indexOf(j)]));path(q,null,'#c2ddff',3);path(q,null,ink,1.8,[6,5])}
+if(u&&!S.curved&&u===1)for(let e of net.tree){let q=e.w.map(j=>project(F[e.i][S.f[e.i].indexOf(j)]));path(q,null,'#c2ddff',3);path(q,null,ink,1.8,[6,5])}
 if(C)path(C.points.map(project),trans(C.m)[2]>=0?'#ffbf6b':'#ffbe6bbd',orange,2.5)
 }
 function note(title,text){return '<div class="note">'+icon(9)+'<div><b>'+title+'</b>'+text+'</div></div>'}
@@ -211,6 +214,7 @@ function thumb(f){
 let a=f.map(q=>q.map(([x,y,z])=>net.turn?[z,-x]:[x,z])),{center,size}=bounds(a.flat()),k=Math.min(70/size[0],46/size[1])
 return '<svg viewBox="0 0 74 50">'+a.map((q,i)=>'<polygon points="'+q.map(v=>add([37,25],mul(sub(v,center),k)).join(',')).join(' ')+'" fill="'+(i===0||i===s.n+1?'#78b4ff':'#c5dfff')+'" stroke="#2872de" stroke-width="1.2" stroke-linejoin="round"/>').join('')+'</svg>'}
 function progress(){if(!$('#fold'))return
+$('.tip').innerHTML=icon(8)+(t===1?'正面看展開圖　·　點擊摺回':'拖曳旋轉　·　點擊圖形展開或摺回')
 $('#fold').value=t*100;$('#go').innerHTML=icon(t>.5?7:10)+(t>.5?'摺回':'展開')+s.name;draw()}
 function play(end=t>.5?0:1){
 cancelAnimationFrame(anim);let start=performance.now(),a=t
@@ -221,20 +225,20 @@ function options(list,selected,fn){let d=document.createElement('div');d.classNa
 function render(){
 cancelAnimationFrame(anim);s=solid(id);t=0;pick=-1;edge=false;cut=tilt=az=0;choose(0)
 $('#tray').childNodes.forEach((b,i)=>b.classList.toggle('active',id===i));$('#modes').childNodes.forEach((b,i)=>b.classList.toggle('active',mode===i))
-$('h1').textContent=s.name;$('#stats').textContent=s.curved?['2 個平面・1 個曲面','1 個平面・1 個曲面','1 個曲面'][id-10]:s.f.length+' 個面 ・ '+s.edges.length+' 條邊 ・ '+s.v.length+' 個頂點'
+$('h1').textContent=s.name;$('#stats').textContent=s.curved?['2 個平面・1 個曲面','1 個平面・1 個曲面・1 個頂點','1 個曲面'][id-10]:s.f.length+' 個面 ・ '+s.edges.length+' 條邊 ・ '+s.v.length+' 個頂點'
 $('.tip').innerHTML=icon(8)+'拖曳旋轉'+(!mode&&s.n?'　·　點擊圖形展開或摺回':mode===2&&s.n?'　·　點選圖形觀察關係':'')
 panel.innerHTML=bar.innerHTML=''
 if(!mode&&s.n){
 bar.innerHTML='<button class="primary" id="go"></button>'+slider('fold','展開程度','立體','平面',0,100,0)
 $('#go').onclick=()=>play();$('#fold').oninput=e=>{cancelAnimationFrame(anim);t=+e.target.value/100;progress()}
 if(!s.curved){
-panel.innerHTML='<div class="row"><h2>選擇展開圖</h2><span class="count">共 '+patterns[id].length+' 種</span></div><div class="muted">點縮圖展開。旋轉或翻面後重合算同一種。</div><div class="gallery"></div>'+note('想一想',id===0?'摺回正方體後，哪兩個正方形會變成相對的面？':id===3?'這個四角柱的底面是正方形，高比底邊長。哪些面可以當底面？':s.pyr?'展開後，所有三角形都一定連著底面嗎？':'找找看，哪兩個面是全等且平行的底面？')
+panel.innerHTML='<div class="row"><h2>選擇展開圖</h2><span class="count">共 '+patterns[id].length+' 種</span></div><div class="muted">只計這個模型沿邊剪開、連成一片的展開圖。旋轉或翻面後重合算同一種。</div><div class="gallery"></div>'+note('想一想',id===0?'摺回正方體後，哪兩個正方形會變成相對的面？':id===3?'這個四角柱也是長方體。若選兩個正方形當底面，哪四個面是側面？':s.pyr?'展開後，每個三角形側面都一定和底面共用一條邊嗎？':'找一對全等又平行的面當底面。其餘的面和這兩個底面有什麼關係？')
 patterns[id].forEach((_,i)=>{let b=btn(thumb(choose(i))+'<span>'+(i+1)+'</span>',()=>{let gallery=$('.gallery');gallery.querySelector('.active').classList.remove('active');b.classList.add('active');choose(i);t=0;reset();play(1)},!i);b.ariaLabel='第 '+(i+1)+' 種展開圖';$('.gallery').append(b)});choose(0)
 }else panel.innerHTML='<h2>沿著側面剪開</h2><p>'+(s.pyr?'圓錐的側面攤平是扇形，底面是圓形。':'圓柱的側面沿著高剪開，攤平是長方形。兩個底面是相同大小的圓。')+'</p><div class="grow"></div>'+note('想一想',s.pyr?'扇形的弧長，和底面圓周長有什麼關係？':'把底面沿著長方形的長邊滾一圈，會剛好滾到哪裡？')
 }else if(mode===1){
 panel.innerHTML='<h2>切割方向</h2>'
 options(['橫切','直切','斜切'],0,i=>{tilt=[0,pi/2,pi/4][i];az=i===2?pi/4:0;cut=0;$('#pos').value=0;$('#angle').value=tilt*180/pi;$('#az').value=az*180/pi;refresh()})
-panel.insertAdjacentHTML('beforeend','<div>'+slider('angle','傾斜角度','傾斜','<b id="deg"></b>',0,90,0)+slider('az','旋轉切面','方向','<b id="dir"></b>',0,359,0)+'</div><div class="row"><h2>剖面正視圖</h2><b id="answer" style="color:#be530c"></b></div><svg id="cross" viewBox="0 0 240 140"></svg>'+note('試試看',!s.n?'球怎麼切都是圓。切面移到哪裡，圓才會最大？':'移動切面，觀察橘色剖面的形狀和大小會怎麼變。'))
+panel.insertAdjacentHTML('beforeend','<div>'+slider('angle','傾斜角度','傾斜','<b id="deg"></b>',0,90,0)+slider('az','旋轉切面','方向','<b id="dir"></b>',0,359,0)+'</div><div class="row"><h2>剖面正視圖</h2><b id="answer" style="color:#be530c"></b></div><svg id="cross" viewBox="0 0 240 140"></svg>'+note('試試看',!s.n?'切過球的內部，剖面都是圓形。試著移動切面，通過球心時，圓有多大？':id===11?'按「直切」，再移動切面。還有經過尖頂嗎？剖面還是三角形嗎？':id===10?'橫切時，請對照剖面正視圖。斜著看像橢圓，實際的剖面是什麼形狀？':s.pyr?'橫切並往尖頂移動，剖面和底面形狀相同，大小呢？':'橫切時移動切面，觀察剖面大小。再改成斜切，比較兩次的結果。'))
 bar.innerHTML=slider('pos','切面位置','移動切面','',-94,94,0)+'<button>回到中間</button>'
 function refresh(){$('#deg').textContent=$('#angle').value+'°';$('#dir').textContent=$('#az').value+'°';$('.options').childNodes.forEach((b,i)=>b.classList.toggle('active',i===(tilt===0?0:tilt===pi/2?1:2)));draw()}
 $('#angle').oninput=e=>{tilt=e.target.value*pi/180;refresh()};$('#az').oninput=e=>{az=e.target.value*pi/180;refresh()};$('#pos').oninput=e=>{cut=e.target.value/100;draw()};$('.bar button').onclick=()=>{cut=0;$('#pos').value=0;draw()};refresh()
@@ -259,7 +263,7 @@ if(pick>=0){
 }
 $('#guide').textContent=pick<0?s.curved?'請點選底面或曲面':'請點選一'+(edge?'條邊':'個面'):'旋轉圖形，看看背面'
 $('#result').innerHTML=['選取的'+word,'平行的'+word,'垂直的'+word].map((v,i)=>'<div class="row legend"><span><i class="swatch" style="background:'+marks[i]+'"></i>'+v+'</span><b>'+(pick<0?'—':counts[i])+'</b></div>').join('')
-$('#why').innerHTML=note('觀察重點',s.curved?(s.pyr?'圓錐的側面往尖頂傾斜，和底面不垂直。':'直圓柱的兩個底面互相平行。彎曲的側面只有一個，和上、下底面都垂直。試著把模型轉到另一面看看。'):edge?'平行的邊方向相同。垂直的邊必須相交，而且夾角是直角。':'平行的面延伸後也不會相交。垂直的面相交處形成直角。')
+$('#why').innerHTML=note('觀察重點',s.curved?(s.pyr?'圓錐的側面往尖頂傾斜，和底面不垂直。':'直圓柱的兩個底面互相平行。彎曲的側面只有一個，和上、下底面都垂直。試著把模型轉到另一面看看。'):edge?'兩條邊平行時方向相同。要互相垂直，這裡的兩條邊須相交成直角。轉轉看，畫面上交叉的邊真的碰到了嗎？':'平行的平面延伸後也不會相交。垂直的平面相交成直角。選好一個面後，仍為藍色的面和選取的面既不平行，也不垂直。')
 draw()}
 names.forEach((v,i)=>$('#modes').append(btn(icon(i)+v,()=>{mode=i;render()})))
 shapes.forEach(([name],i)=>{let b=btn('<canvas></canvas>'+name,()=>{id=i;render()});b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',i);$('#tray').append(b);draw(b.firstChild,solid(i),true)})
@@ -271,7 +275,7 @@ if(edge){let d=19;for(let {q:[a,b],i} of lines){let v=sub(b.slice(0,2),a),p=sub(
 else for(let {q,i} of hits.slice().reverse()){let inside=false;q.forEach(([u,v],j)=>{let [a,b]=q[(j+1)%q.length];if((v>y)!==(b>y)&&x<(a-u)*(y-v)/(b-v)+u)inside=!inside});if(inside){pick=surfaceId(i);break}}
 report()}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY];move=0}
-cv.onpointermove=e=>{if(!last)return;let a=[e.clientX,e.clientY],d=sub(a,last);move+=len(d);last=a;if(move>4){yaw+=d[0]*.01;pitch+=d[1]*.01;draw()}}
+cv.onpointermove=e=>{if(!last)return;let a=[e.clientX,e.clientY],d=sub(a,last);move+=len(d);last=a;if(move>4&&!(mode===0&&t===1)){yaw+=d[0]*.01;pitch+=d[1]*.01;draw()}}
 cv.onpointercancel=()=>last=null;cv.onpointerup=e=>{if(last&&move<=4)clicked(e.offsetX,e.offsetY);last=null}
 ;['縮小','放大','重設視角'].forEach((name,i)=>{let b=btn(icon(i+5),()=>{if(i===2)reset();else{zoom=Math.max(.45,Math.min(2.6,zoom*(i?1.2:1/1.2)));draw()}});b.title=b.ariaLabel=name;$('.tools').append(b)})
 $('#help').innerHTML=icon(3)+'使用說明';$('#help').onclick=()=>$('dialog').showModal()
