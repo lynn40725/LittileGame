@@ -120,10 +120,20 @@ $('#cross').innerHTML='<polygon fill="#ffce8c" stroke="#ed771d" stroke-width="2.
 $('#answer').textContent=sectionLabel(C.points)
 }
 function bounds(p){let l=p[0].map((_,j)=>Math.min(...p.map(a=>a[j]))),h=p[0].map((_,j)=>Math.max(...p.map(a=>a[j])));return {center:avg([l,h]),size:sub(h,l)}}
+// 圓柱和圓錐的側面由許多小片繪成，點選及計數時只算一個面。
+function surfaceId(i){
+  return s.curved && i>=1 && i<=s.n ? 1 : i
+}
 function relation(i){
 if(mode!==2||pick<0)return -1
+if(!edge && s.curved){
+  const face=surfaceId(i)
+  if(face===pick)return 0
+  if(s.pyr)return -1
+  return face===1 || pick===1 ? 2 : 1
+}
 if(i===pick)return 0
-if(!edge&&s.curved&&i!==0&&i!==s.n+1)return -1
+
 let a=edge?s.edges[i].d:s.N[i],b=edge?s.edges[pick].d:s.N[pick],v=abs(dot(a,b))
 return v>.999999?1:v<1e-6&&(!edge||s.edges[i].w.some(k=>s.edges[pick].w.includes(k)))?2:-1
 }
@@ -167,8 +177,8 @@ if(i===0||i===S.n+1)light=u?83:83
 let gr=g.createLinearGradient(0,y-h*.4,0,y+h*.4)
 for(let j of [0,1])gr.addColorStop(j,'hsl('+H+' 95% '+Math.min(93,light+(j?-6:5))+'%)')
 let side=S.curved&&i>0&&i<=S.n
-g.globalAlpha=reveal?.78:1
-path(q,marks[r]||gr,side?gr:ink,side?1:mini?1:1.9)
+g.globalAlpha=reveal&&!S.curved?.78:1
+path(q,marks[r]||gr,side?(marks[r]||gr):ink,side?1:mini?1:1.9)
 g.globalAlpha=1
 if(!mini)hits.push({q,i})
 }
@@ -183,7 +193,7 @@ if(S.curved&&!C){
 for(let i of [0,...(S.pyr?[]:[S.n+1])]){
 let q=F[i].map(project)
 if(u||trans(S.N[i])[2]>0)path(q,null,ink,mini?1:1.8)
-else if(!mini)path(q,null,ink,1.3,[4,5])
+else if(!mini)path(q,null,marks[relation(i)]||ink,reveal?3:1.3,[4,5])
 }
 for(let i=1;i<=S.n;i++){
 let next=i===S.n?1:i+1
@@ -240,10 +250,16 @@ reset();if(!mode&&s.n)progress()
 }
 function report(){
 let word=edge?'邊':'面',counts=[0,0,0]
-if(pick>=0)(edge?s.edges:s.f).forEach((_,i)=>{let r=relation(i);if(r>=0)counts[r]++})
-$('#guide').textContent=pick<0?s.curved?'請點選圓形底面':'請點選一'+(edge?'條邊':'個面'):'旋轉圖形，看看背面'
+if(pick>=0){
+  const indices=edge?range(s.edges.length):new Set(range(s.f.length).map(surfaceId))
+  for(const i of indices){
+    const r=relation(i)
+    if(r>=0)counts[r]++
+  }
+}
+$('#guide').textContent=pick<0?s.curved?'請點選底面或曲面':'請點選一'+(edge?'條邊':'個面'):'旋轉圖形，看看背面'
 $('#result').innerHTML=['選取的'+word,'平行的'+word,'垂直的'+word].map((v,i)=>'<div class="row legend"><span><i class="swatch" style="background:'+marks[i]+'"></i>'+v+'</span><b>'+(pick<0?'—':counts[i])+'</b></div>').join('')
-$('#why').innerHTML=note('觀察重點',s.curved?'只比較平面。曲面不列入平行、垂直的判斷。':edge?'平行的邊方向相同。垂直的邊必須相交，而且夾角是直角。':'平行的面延伸後也不會相交。垂直的面相交處形成直角。')
+$('#why').innerHTML=note('觀察重點',s.curved?(s.pyr?'圓錐的側面往尖頂傾斜，和底面不垂直。':'直圓柱的兩個底面互相平行。彎曲的側面只有一個，和上、下底面都垂直。試著把模型轉到另一面看看。'):edge?'平行的邊方向相同。垂直的邊必須相交，而且夾角是直角。':'平行的面延伸後也不會相交。垂直的面相交處形成直角。')
 draw()}
 names.forEach((v,i)=>$('#modes').append(btn(icon(i)+v,()=>{mode=i;render()})))
 shapes.forEach(([name],i)=>{let b=btn('<canvas></canvas>'+name,()=>{id=i;render()});b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',i);$('#tray').append(b);draw(b.firstChild,solid(i),true)})
@@ -252,7 +268,7 @@ function clicked(x,y){
 if(!mode&&s.n){play();return}
 if(mode!==2||!s.n)return
 if(edge){let d=19;for(let {q:[a,b],i} of lines){let v=sub(b.slice(0,2),a),p=sub([x,y],a),z=len(sub(p,mul(v,Math.max(0,Math.min(1,dot(p,v)/dot(v,v))))));if(z<d){d=z;pick=i}}}
-else for(let {q,i} of hits.slice().reverse()){let inside=false;q.forEach(([u,v],j)=>{let [a,b]=q[(j+1)%q.length];if((v>y)!==(b>y)&&x<(a-u)*(y-v)/(b-v)+u)inside=!inside});if(inside){pick=s.curved&&i!==0&&i!==s.n+1?-1:i;break}}
+else for(let {q,i} of hits.slice().reverse()){let inside=false;q.forEach(([u,v],j)=>{let [a,b]=q[(j+1)%q.length];if((v>y)!==(b>y)&&x<(a-u)*(y-v)/(b-v)+u)inside=!inside});if(inside){pick=surfaceId(i);break}}
 report()}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY];move=0}
 cv.onpointermove=e=>{if(!last)return;let a=[e.clientX,e.clientY],d=sub(a,last);move+=len(d);last=a;if(move>4){yaw+=d[0]*.01;pitch+=d[1]*.01;draw()}}
