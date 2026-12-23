@@ -1,0 +1,264 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>立體探索室</title><style>
+*{box-sizing:border-box}body{margin:0;color:#20324e;background:#f3f6fb;font:16px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif}button,input{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #dae3ef;background:white;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;font-weight:600;transition:background .15s}button:hover{background:#edf5ff;color:#205fd0}button.active{color:#165bd9;background:#edf5ff;border-color:#397bfd;box-shadow:inset 0 0 0 1px #397bfd}svg{width:21px;height:21px;vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid #dfe6f1}nav,main{max-width:1500px;margin:auto;padding:0 3vw}nav,.row,.group{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:76px}strong{font-size:23px;letter-spacing:1px;font-weight:850}#logo{width:41px;height:45px}nav button{border:none;padding:9px;font-size:15px}#modes{background:#f0f4fa;border-radius:15px;padding:5px;gap:3px}#modes button{background:transparent;padding:10px 24px;color:#556582;font-size:16px}#modes .active,.primary{background:#2467ed;color:white;box-shadow:0 3px 7px #1e62df29;border-color:transparent}.primary:hover{background:#1555d9;color:white}
+#tray{display:flex;gap:8px;overflow:auto;padding:2px 1px;margin:20px 0;scrollbar-width:thin}#tray button{flex:1;min-width:76px;flex-direction:column;padding:9px 3px 7px;gap:5px;font-size:15px;border-radius:14px}#tray canvas{width:60px;height:53px;pointer-events:none}
+main{padding-bottom:24px}article{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;height:clamp(554px,calc(100dvh - 245px),900px)}section,aside{background:white;border:1px solid #dae4f1;border-radius:20px;box-shadow:0 3px 8px #20324e04;overflow:hidden}section{display:flex;flex-direction:column}.stage{position:relative;flex:1;background:radial-gradient(circle,#d8e3f4 .95px,transparent 1.2px) center/22px 22px,linear-gradient(#fbfdff,#f6faff);min-height:0}#view{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}#view:active{cursor:grabbing}.label{position:absolute;top:22px;left:25px;pointer-events:none}h1,h2,p{margin:0}h1{font-size:25px;margin-bottom:3px}small,.muted{color:#61728c;font-size:14px}.tools{position:absolute;right:18px;top:18px;display:flex;gap:7px}.tools button{padding:9px;box-shadow:0 2px 4px #263d6510}.tip{position:absolute;bottom:15px;left:0;right:0;justify-content:center;color:#637794;font-size:14px;pointer-events:none}.tip svg{width:18px}.bar{border-top:1px solid #e0e7f1;padding:20px 24px;gap:22px;min-height:89px}.bar button{min-width:128px}.slider{flex:1;gap:12px;font-size:14px;color:#556682;white-space:nowrap}input{width:100%;min-width:45px;accent-color:#2569ed;margin:0;height:27px}aside{display:flex;flex-direction:column;padding:21px;gap:14px}h2{font-size:20px}.count{color:#2565dc;background:#eaf2ff;border-radius:9px;font-size:14px;padding:3px 10px;font-weight:bold}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;overflow:auto;align-content:start;padding:1px;scrollbar-width:thin;flex:1}.gallery button{position:relative;padding:12px 5px 7px;min-height:78px;background:#f9fbff;flex-direction:column;gap:1px;font-size:12px;color:#677997}.gallery .active{background:#edf5ff;color:#165bd9}.gallery svg{width:76%;height:48px}.gallery .active:after{content:"✓";position:absolute;right:4px;top:4px;background:#266cf0;color:white;width:17px;border-radius:50%;line-height:17px}.note{display:flex;gap:9px;background:#fff7df;border-radius:13px;padding:13px;color:#795317;font-size:15px}.note svg{color:#da8900;margin-top:1px}.note b{display:block;margin-bottom:3px}.options button{flex:1;padding:9px 5px}.options{gap:7px}.grow{flex:1}.swatch{display:inline-block;width:15px;height:15px;border-radius:5px;margin-right:9px}.legend{padding:11px 0;border-bottom:1px solid #ebeff6}#cross{width:100%;height:140px;background:#f5f8fe;border-radius:13px}.center{text-align:center}dialog{width:min(90vw,470px);border:none;border-radius:18px;padding:25px;color:inherit}dialog::backdrop{background:#17305066}dialog p{margin:16px 0}body.focus header #help{display:none}body.focus #tray{display:none}body.focus article{margin-top:10px;height:calc(100dvh - 100px)}
+@media(max-width:1100px){nav,main{padding-inline:16px}#modes button{padding:9px 14px}article{grid-template-columns:minmax(0,1fr) 310px;gap:12px}aside{padding:16px}.bar{padding:12px;gap:12px}.gallery{gap:6px}}
+@media(max-width:820px){nav{flex-wrap:wrap;height:auto;padding-block:9px;gap:5px}strong{font-size:20px}#logo{height:36px;width:35px}#modes{order:3;width:100%}#modes button{flex:1;font-size:15px;padding:8px 0;gap:5px}#tray{margin:10px 0}#tray button{min-width:70px;font-size:14px}#tray canvas{height:40px;width:47px}article,body.focus article{display:flex;flex-direction:column;height:auto}section{height:clamp(395px,54dvh,600px);flex:none}aside{min-height:300px}.gallery{grid-template-columns:repeat(4,1fr);max-height:300px;flex:auto}.label{left:15px;top:12px}h1{font-size:21px}.tools{right:10px;top:10px;gap:4px}.tools button{padding:6px}.bar{min-height:65px;flex-wrap:wrap}.bar button{min-width:auto;font-size:14px;padding:8px}.slider{gap:5px}.tip{bottom:8px}main{padding-inline:9px}.end{gap:0}.end button{font-size:14px}#screen{font-size:0;gap:0}body.focus section{height:70dvh}}
+</style></head><body>
+<header><nav><div class="group"><svg id="logo" viewBox="0 0 42 46"><path fill="#2672ff" d="M2 13L20 23V45L2 34Z"/><path fill="#163dba" d="M22 23L40 13V34L22 45Z"/><path fill="#55c7fa" d="M3 11L21 1L39 11L21 21Z"/><path fill="white" opacity=".6" d="M11 6L30 16L32 15L13 5Z"/></svg><strong>立體探索室</strong></div><div class="group" id="modes"></div><div class="group end"><button id="help"></button><button id="screen"></button></div></nav></header>
+<main><div id="tray"></div><article><section><div class="stage"><canvas id="view" aria-label="拖曳旋轉立體圖形"></canvas><div class="label"><h1></h1><small id="stats"></small></div><div class="tools"></div><div class="tip group"></div></div><div class="bar row"></div></section><aside></aside></article></main>
+<dialog><div class="row"><h2>操作說明</h2><button onclick="this.closest('dialog').close()">關閉</button></div><p>點選上方圖形，或把它拖進畫布。圖形列可左右滑動。在畫布上拖曳能旋轉，按 ＋、－ 調整大小，按回轉圖示恢復視角。</p><p><b>展開圖</b>　點立體或按「展開」，也能用滑桿慢慢攤開。點縮圖可直接切換。虛線表示摺線，立體上的虛線則是被遮住的邊。</p><p><b>剖面圖</b>　選擇切法，再移動切面。橘色區域是剖面，旁邊另有正對剖面的形狀。</p><p><b>平行與垂直</b>　選「面」或「邊」後點圖形。旋轉看看背面有哪些符合條件。</p><a href="./index.html" download="立體探索室.html" style="color:#165bd9">下載單檔離線版</a></dialog>
+<script>const pi=Math.PI, {cos,sin,abs,sqrt,hypot}=Math,range=n=>Array.from({length:n},(_,i)=>i)
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u],len=a=>sqrt(dot(a,a)),unit=a=>mul(a,1/len(a)),avg=a=>mul(a.reduce(add),1/a.length),rot=(p,a,t)=>add(add(mul(p,cos(t)),mul(cross(a,p),sin(t))),mul(a,dot(a,p)*(1-cos(t)))),normal=p=>unit(cross(sub(p[1],p[0]),sub(p[2],p[0])))
+const shapes=[
+['正方體',4,2,'blue'],['長方體',4,1.6,'cyan'],['三角柱',3,2.2,'green'],['四角柱',4,3.3,'purple'],['五角柱',5,2,'orange'],['六角柱',6,2,'pink'],['三角錐',3,2,'blue',1],['四角錐',4,2.2,'green',1],['五角錐',5,2,'purple',1],['六角錐',6,2,'pink',1],['圓柱',96,2.3,'cyan'],['圓錐',96,2.3,'orange',1],['球',0,2,'blue']]
+function solid(id){
+let [name,n,h,color,pyr]=shapes[id],v=[],f=[],edges=[],curved=id>=10
+if(!n)return {name,curved,v,f,edges,n,h}
+let ring=range(n),base=ring.map(i=>{let t=2*pi*i/n;return n===4?[[1,-1,1],[-1,-1,1],[-1,-1,-1],[1,-1,-1]][i].map((x,j)=>j===1?-h/2:id===1?x*(j===0?1.45:.85):x):[sin(t+pi/n)*(curved?1:1.26),-h/2,cos(t+pi/n)*(curved?1:1.26)]})
+v=base.concat(pyr?[[0,h/2,0]]:base.map(([x,y,z])=>[x,-y,z]))
+f=[ring,...ring.map(i=>[i,(i+1)%n,...(pyr?[n]:[(i+1)%n+n,i+n])])]
+if(!pyr)f.push(ring.map(i=>i+n))
+let center=avg(v)
+let N=f.map((face,i)=>{let p=face.map(k=>v[k]),a=normal(p);if(dot(a,sub(avg(p),center))<0){face.reverse();a=mul(a,-1)}return a})
+f.forEach((a,i)=>f.slice(i+1).forEach((b,j)=>{let w=a.filter(x=>b.includes(x));if(w.length===2) edges.push({i,j:i+j+1,w,d:unit(sub(v[w[1]],v[w[0]]))})}))
+return {name,n,h,v,f,edges,N,pyr,curved}
+}
+function unfold(s,tree,t){
+let out=[],steps=[],queue=[0];steps[0]=[]
+for(let i of queue){
+out[i]=s.f[i].map(k=>steps[i].reduce((p,[o,d,a])=>add(o,rot(sub(p,o),d,a)),s.v[k]))
+for(let e of tree){if(e.i!==i&&e.j!==i)continue
+let j=e.i===i?e.j:e.i;if(steps[j])continue
+let a=Math.atan2(dot(e.d,cross(s.N[j],s.N[i])),dot(s.N[i],s.N[j]))
+steps[j]=[[s.v[e.w[0]],e.d,a*t],...steps[i]];queue.push(j)}
+}return out
+}
+function signature(f){
+let points=f.flat(),c=avg(points),q=points.map(p=>sub(p,c)),r=Math.max(...q.map(p=>dot(p,p))),best
+for(let p of q){if(dot(p,p)<r-1e-6)continue
+for(let sign of [-1,1]){
+let k=0,key=f.map(face=>face.map(()=>{let a=q[k++];return Math.round(dot(p,a)*1e4)+','+Math.round((a[0]*p[2]-a[2]*p[0])*sign*1e4)}).sort().join('/')).sort().join('|')
+if(!best||key<best)best=key
+}}return best
+}
+function overlap(f){
+return f.some((a,i)=>f.slice(i+1).some(b=>![a,b].some(face=>face.some((p,k)=>{
+let [x,,z]=sub(p,face[(k+1)%face.length]),proj=v=>v[0]*z-v[2]*x,A=a.map(proj),B=b.map(proj)
+return Math.max(...A)<=Math.min(...B)+1e-7||Math.max(...B)<=Math.min(...A)+1e-7
+}))))
+}
+function nets(s){
+let list=[],seen=new Set(),a=[],E=s.edges
+function dfs(k,groups){
+if(a.length===s.f.length-1){
+let flat=unfold(s,a,1),key=signature(flat);if(seen.has(key))return
+seen.add(key);if(overlap(flat))return
+let p=flat.flat(),span=j=>Math.max(...p.map(v=>v[j]))-Math.min(...p.map(v=>v[j])),w=span(0),h=span(2)
+list.push({tree:a.slice(),flat,score:w*h+Math.max(w,h)*.001,turn:h>w});return}
+for(let i=k;i<=E.length-s.f.length+1+a.length;i++){
+let e=E[i],x=groups[e.i],y=groups[e.j];if(x===y)continue
+a.push(e);dfs(i+1,groups.map(g=>g===y?x:g));a.pop()
+}}
+dfs(0,range(s.f.length));return list.sort((a,b)=>a.score-b.score)
+}
+</script><script>const patterns=[[[0,0,1,5,8,9],[1,0,1,2,3,6],[1,0,1,2,5,6],[0,0,1,2,5,8],[1,0,1,2,5,10],[1,0,1,2,5,11],[1,0,1,2,6,11],[0,0,1,2,8,11],[0,0,1,5,7,10],[0,0,1,5,8,10],[1,0,1,6,9,10]],[[0,1,5,6,8,9],[0,3,4,7,10,11],[0,1,5,8,9,10],[0,3,4,6,7,11],[0,0,1,5,8,9],[0,0,3,4,7,11],[0,2,3,4,7,11],[1,0,1,2,3,6],[1,0,1,2,6,11],[1,0,1,3,6,10],[1,0,1,6,9,10],[1,0,1,2,5,6],[1,0,1,2,5,10],[1,0,1,5,6,10],[1,0,2,4,6,9],[1,0,2,4,5,6],[1,0,2,4,5,10],[1,0,6,7,8,9],[1,2,4,5,10,11],[1,0,1,6,7,9],[1,0,3,6,7,9],[1,0,6,7,9,11],[1,1,2,4,5,10],[1,0,2,4,8,11],[0,0,1,3,8,10],[0,0,1,2,3,8],[0,0,1,2,8,11],[0,0,1,5,8,10],[0,0,1,2,5,8],[0,0,1,5,6,9],[0,0,1,5,9,10],[0,0,5,6,8,9],[0,0,3,4,6,7],[0,0,4,6,7,11],[0,0,4,6,7,9],[0,0,4,5,6,7],[0,0,4,5,7,10],[1,0,1,3,6,7],[1,0,1,6,7,11],[0,0,1,5,10,11],[1,0,1,2,5,11],[0,0,1,3,7,10],[1,0,1,5,6,7],[0,0,1,5,7,10],[1,0,1,7,9,10],[1,0,2,4,8,9],[1,0,2,4,5,8],[0,0,1,8,9,11],[0,0,1,3,7,8],[0,0,1,3,7,11],[0,0,1,7,8,11],[1,0,1,5,7,11],[0,0,1,5,9,11],[0,0,1,5,7,8],[0,0,4,7,8,9],[0,0,4,7,9,11],[0,0,4,5,7,8],[0,0,4,5,7,11],[1,3,4,5,10,11],[1,3,6,7,9,11],[1,0,1,7,8,9],[1,0,1,7,9,11],[1,0,3,7,9,11],[1,1,2,4,5,8],[1,2,3,4,5,11],[1,0,4,8,9,11],[1,0,4,7,8,11],[0,1,3,4,7,8],[0,1,3,4,7,11],[0,1,3,4,8,9],[1,1,4,5,7,8],[1,1,4,5,7,11],[1,1,4,5,8,9]],[[0,0,1,5,8],[0,0,1,4,5],[1,0,3,6,8],[1,0,3,4,5],[1,0,3,4,7],[0,0,1,2,5],[0,0,1,4,8],[0,0,1,4,7],[1,0,3,5,6]],[[1,0,2,4,8,11],[0,0,4,5,6,7],[0,0,4,5,7,8],[0,0,4,5,7,10],[0,0,4,5,7,11],[0,0,4,6,7,9],[0,0,4,7,9,11],[1,0,6,7,8,9],[0,1,5,8,9,10],[1,0,1,6,7,9],[0,0,3,4,7,11],[1,0,3,6,7,9],[1,0,6,7,9,11],[0,0,1,5,8,9],[1,1,2,4,5,10],[0,2,3,4,7,11],[1,0,2,4,5,6],[1,0,2,4,5,8],[1,0,2,4,5,10],[1,0,2,4,6,9],[1,0,2,4,8,9],[1,0,1,5,6,7],[0,0,1,5,6,9],[0,0,1,5,7,10],[0,0,1,5,9,10],[0,0,1,5,9,11],[1,0,4,8,10,11],[1,0,5,8,10,11],[0,0,1,5,10,11],[1,0,1,2,5,6],[1,0,1,2,5,10],[1,0,1,2,5,11],[0,0,1,3,9,10],[1,0,1,5,6,10],[1,0,1,6,9,10],[0,0,1,5,8,10],[0,0,1,2,5,8],[1,0,1,2,6,11],[1,0,1,2,3,6],[0,0,1,2,8,11]],[[0,0,2,5,10,12,13],[0,0,2,5,10,12,14],[1,0,1,6,8,11,13],[1,0,1,6,9,10,13],[1,0,1,6,9,10,11],[1,0,1,6,9,11,12],[1,0,1,6,8,10,11],[0,0,2,5,9,12,13],[0,0,2,5,9,10,12],[1,0,1,6,10,12,13],[1,0,1,6,10,11,12],[1,0,5,6,7,8,12],[1,0,5,6,7,8,10],[0,0,1,2,3,4,7],[0,0,1,2,3,6,7],[0,0,1,2,3,6,13],[0,0,1,3,6,10,13],[0,0,1,3,6,11,13],[0,0,1,3,10,12,13],[1,0,1,6,9,10,12],[1,0,1,2,3,6,9],[1,0,1,2,3,6,11],[1,0,5,6,8,10,14],[0,0,2,5,10,11,12],[1,0,1,6,8,10,13],[1,0,1,6,10,12,14],[0,0,1,2,6,10,13],[1,0,1,3,6,8,11],[0,0,1,3,6,10,11],[0,0,1,3,10,11,12],[0,0,1,3,6,7,10],[0,0,1,3,7,10,12],[0,0,1,6,7,10,11],[1,0,1,2,6,12,14],[1,0,2,5,6,12,14],[0,0,1,2,6,7,10],[0,0,2,5,6,7,10],[1,0,1,6,7,8,12],[1,0,5,6,8,9,10],[1,0,1,2,6,9,12],[0,0,1,2,3,6,14],[1,0,1,6,11,12,13],[1,0,2,5,6,10,11],[1,0,1,3,6,9,10],[1,0,1,2,6,9,10],[0,0,2,5,7,10,12],[1,0,1,3,6,9,11],[1,0,5,7,8,10,12],[1,0,1,2,6,12,13],[1,0,2,5,6,12,13],[0,0,2,5,6,9,10],[0,0,2,5,6,10,13],[0,0,1,2,6,7,12],[0,0,2,5,6,7,12],[1,0,1,6,7,10,12],[0,0,1,3,10,11,14],[1,0,5,6,8,11,12],[1,0,5,6,8,10,11],[1,0,1,2,9,12,13],[0,0,1,3,6,10,14],[0,0,1,3,6,7,8],[0,0,1,3,6,8,13],[0,0,2,5,6,10,14],[1,0,1,2,6,9,13],[0,0,1,2,3,9,14],[1,0,1,6,7,8,10],[0,0,1,2,3,7,14],[0,0,1,3,10,13,14],[0,0,2,5,9,10,14],[0,0,1,2,6,11,13],[0,0,2,5,6,9,12],[0,0,2,5,6,9,13],[1,0,5,6,8,10,13],[1,0,1,2,6,11,12],[1,0,1,2,7,12,14],[1,0,1,6,7,8,13],[1,0,1,2,6,13,14],[1,0,1,6,11,12,14],[0,0,1,3,6,7,11],[0,0,1,3,7,11,12],[1,0,1,6,8,10,14],[0,0,1,6,7,11,12],[0,0,1,2,6,7,13],[0,0,1,2,7,13,14],[0,0,2,5,6,7,13],[0,0,1,3,7,10,14],[0,0,1,6,7,10,13],[0,0,5,8,10,12,14],[0,0,2,5,11,12,14],[1,0,1,2,9,13,14],[1,0,2,5,6,11,12],[1,0,1,6,10,11,14],[0,0,1,7,10,11,12],[0,0,1,2,7,12,13],[0,0,2,5,7,12,13],[0,0,1,7,10,12,13],[0,0,1,3,7,11,14],[0,0,1,3,6,11,14],[1,0,2,6,9,12,13]],[[1,0,1,7,12,13,14,15],[1,0,1,2,7,13,14,15],[1,0,1,7,9,11,13,16],[1,0,1,2,7,13,15,16],[1,0,2,6,7,13,15,16],[1,0,1,7,9,11,13,14],[1,0,1,7,11,13,14,15],[0,0,1,3,9,13,14,15],[0,0,1,3,11,13,14,15],[0,0,3,6,9,10,13,15],[0,0,1,3,9,13,16,17],[0,0,1,3,9,14,15,16],[0,0,1,3,11,13,16,17],[0,0,1,3,11,14,15,16],[1,0,2,6,7,11,15,17],[1,0,1,2,7,12,13,15],[0,0,3,6,9,12,13,15],[0,0,1,3,9,13,15,16],[0,0,1,3,11,13,15,16],[0,0,3,6,7,8,9,13],[1,0,1,7,12,13,15,16],[1,0,1,2,7,14,15,16],[1,0,1,7,11,12,15,16],[1,0,6,7,8,9,11,15],[0,0,1,3,12,13,15,17],[1,0,1,2,7,13,15,17],[1,0,2,6,7,11,15,16],[1,0,2,6,7,13,15,17],[1,0,2,6,7,13,14,15],[1,0,1,7,9,11,14,16],[0,0,1,3,11,12,13,15],[1,0,1,7,11,12,13,15],[1,0,1,7,9,11,14,15],[1,0,1,7,9,11,12,13],[1,0,1,7,9,11,12,15],[1,0,1,7,11,13,15,16],[0,0,3,6,7,9,10,13],[0,0,1,3,9,10,13,15],[0,0,1,3,9,13,15,17],[0,0,1,3,10,11,13,15],[0,0,1,3,11,13,15,17],[0,0,3,6,8,9,13,15],[1,0,2,7,10,13,14,15],[0,0,3,6,9,12,13,17],[0,0,1,2,3,4,5,8],[0,0,1,2,3,4,7,8],[0,0,1,2,4,7,8,11],[0,0,2,4,6,7,8,11],[0,0,2,4,6,8,11,15],[0,0,1,2,3,4,7,16],[0,0,1,2,4,7,13,16],[0,0,1,2,4,7,14,16],[0,0,1,2,4,13,15,16],[0,0,1,2,4,7,11,16],[1,0,1,2,7,8,11,15],[1,0,2,6,7,8,11,15],[0,0,1,3,12,13,14,15],[0,0,1,2,3,4,7,10],[0,0,1,2,4,7,10,11],[0,0,1,3,4,7,8,9],[0,0,1,2,3,4,7,14],[0,0,1,2,3,7,14,16],[0,0,1,3,4,7,8,11],[0,0,1,3,4,7,9,14],[0,0,1,3,7,9,13,14],[0,0,1,3,7,9,14,16],[0,0,1,3,7,11,13,14],[0,0,1,3,7,11,14,16],[0,0,1,3,4,7,10,11],[0,0,1,2,7,8,11,13],[0,0,2,6,7,8,11,13],[1,0,1,2,3,4,7,12],[1,0,1,2,4,7,11,14],[1,0,1,2,4,7,12,14],[0,0,1,3,4,7,8,12],[0,0,1,2,3,4,10,17],[0,0,1,3,4,7,12,16],[0,0,1,3,9,13,14,17],[0,0,1,3,9,14,15,17],[0,0,1,3,11,13,14,17],[0,0,1,3,11,14,15,17],[0,0,3,6,7,8,9,15],[0,0,3,6,7,9,13,17],[1,0,6,7,8,9,11,13],[1,0,6,7,9,10,11,13],[1,0,6,7,9,10,11,15],[0,0,1,2,7,10,11,13],[1,0,1,7,11,13,14,17],[1,0,1,7,11,14,15,17],[0,0,2,6,10,11,13,15],[1,0,2,6,11,12,15,17],[1,0,1,2,7,13,14,17],[1,0,1,2,7,14,15,17],[1,0,1,2,7,14,16,17],[1,0,2,6,7,13,14,17],[1,0,2,6,7,14,15,17],[1,0,1,2,7,8,13,15],[1,0,1,2,7,11,13,14],[1,0,2,6,7,8,13,15],[1,0,2,6,7,12,13,15],[1,0,1,2,7,13,16,17],[1,0,1,7,9,11,12,16],[1,0,1,7,9,12,13,16],[0,0,3,6,7,9,13,16],[0,0,3,6,7,9,12,13],[1,0,1,7,8,9,11,13],[1,0,1,7,8,9,11,15],[1,0,1,2,7,10,13,15],[1,0,1,7,8,9,13,15],[1,0,1,7,11,13,15,17],[1,0,2,6,7,11,12,15],[1,0,1,7,9,11,16,17],[1,0,1,7,9,12,13,14],[1,0,6,7,9,11,15,16],[1,0,1,7,9,11,13,17],[1,0,1,2,3,4,7,17],[1,0,1,2,3,7,15,17],[0,0,1,3,12,13,15,16],[0,0,1,2,3,7,13,16],[0,0,1,2,3,7,8,13],[0,0,1,2,4,7,8,13],[0,0,1,2,4,7,13,14],[0,0,1,2,4,8,13,15],[0,0,1,2,4,13,14,15],[0,0,2,4,6,7,10,11],[0,0,2,4,6,10,11,15],[0,0,2,4,6,7,11,16],[0,0,1,2,3,10,15,17],[0,0,1,2,4,10,13,17],[0,0,1,3,7,8,12,13],[0,0,1,3,9,10,13,17],[0,0,1,3,9,10,15,17],[0,0,1,3,10,11,13,17],[0,0,1,3,10,11,15,17],[1,0,1,3,4,7,11,12],[1,0,1,3,7,11,12,13],[1,0,1,3,4,7,9,12],[1,0,1,7,12,13,15,17],[1,0,1,3,7,9,15,17],[1,0,1,3,7,11,15,17],[0,0,1,7,8,11,14,15],[0,0,1,3,7,9,13,16],[0,0,1,2,4,7,10,13],[0,0,1,2,4,10,13,15],[0,0,1,3,7,11,13,16],[0,0,1,7,8,11,12,15],[0,0,1,3,7,8,9,13],[0,0,1,2,3,7,10,13],[0,0,1,3,7,8,11,13],[0,0,3,6,7,8,11,13],[0,0,1,3,7,9,10,13],[0,0,1,3,7,10,11,13],[0,0,2,6,7,10,11,13],[0,0,2,6,7,10,11,15],[0,0,1,2,7,11,13,17],[0,0,2,6,7,11,13,17],[0,0,3,6,7,9,10,15],[0,0,1,3,9,12,13,15],[0,0,3,6,7,9,10,16],[1,0,6,7,9,11,12,13],[1,0,1,2,7,12,13,14],[1,0,2,4,6,7,11,12],[1,0,2,4,6,7,11,14],[1,0,1,2,3,7,15,16],[1,0,1,2,4,7,12,13],[1,0,1,2,7,8,13,16],[1,0,1,2,8,13,15,16],[1,0,1,2,7,8,11,16],[1,0,2,6,7,8,11,16],[1,0,2,6,8,11,15,16],[1,0,1,2,3,4,12,17],[1,0,1,3,7,9,15,16],[1,0,1,3,7,11,15,16],[1,0,1,2,7,12,14,16],[1,0,1,2,3,7,12,16],[1,0,1,7,8,9,13,16],[1,0,1,2,7,10,13,14],[1,0,1,7,10,11,13,14],[1,0,1,2,7,12,14,15],[1,0,1,2,3,7,12,15],[1,0,1,2,7,11,13,16],[1,0,2,6,7,10,13,15],[1,0,2,6,7,11,12,13],[1,0,2,6,7,11,13,14],[0,0,1,2,3,4,8,17],[0,0,1,2,4,13,16,17],[0,0,1,2,4,14,16,17],[0,0,1,7,8,12,13,16],[0,0,1,8,12,13,15,16],[0,0,1,2,10,13,14,17],[0,0,2,6,7,10,11,16],[0,0,2,4,6,7,10,13],[0,0,2,6,7,10,13,14],[0,0,2,6,7,10,13,16],[0,0,1,3,8,12,13,15],[0,0,2,6,10,11,15,17],[1,0,1,7,8,11,13,15],[0,0,1,3,4,7,12,14],[0,0,1,3,7,12,13,14],[0,0,1,2,7,8,14,15],[0,0,1,3,4,7,10,12],[0,0,2,6,7,8,14,15],[0,0,1,2,3,7,8,15],[0,0,1,2,10,13,16,17],[0,0,1,2,4,7,13,17],[1,0,1,7,8,9,11,16],[1,0,1,2,7,10,14,15],[1,0,1,2,8,13,15,17],[1,0,1,7,10,11,14,15],[0,0,1,3,10,12,13,15],[0,0,3,6,7,9,13,14],[0,0,1,7,8,11,12,13],[0,0,3,6,7,10,11,13],[0,0,1,3,8,9,13,15],[0,0,1,3,8,11,13,15],[0,0,2,6,8,11,13,15],[0,0,1,2,10,13,14,15],[0,0,1,7,8,11,13,16],[0,0,1,8,11,13,15,16],[1,0,6,7,9,11,13,17],[1,0,2,6,7,11,14,15],[1,0,1,7,10,11,12,13],[1,0,1,7,10,12,13,15],[0,0,1,2,3,7,10,15],[0,0,1,3,7,8,9,15],[0,0,1,3,7,8,11,15],[0,0,1,7,8,9,14,15],[0,0,1,7,8,12,13,15],[0,0,1,2,3,7,14,15],[0,0,1,3,7,9,10,15],[0,0,1,3,7,9,14,15],[0,0,1,3,7,10,11,15],[0,0,1,3,7,11,14,15],[0,0,1,3,7,9,12,13],[0,0,1,3,7,9,13,17],[0,0,1,3,7,11,13,17],[0,0,3,6,7,9,12,15],[0,0,2,6,11,12,13,15],[0,0,2,6,11,13,14,15],[0,0,2,6,11,13,15,16],[0,0,1,3,4,8,12,17],[0,0,1,2,3,10,16,17],[0,0,1,3,9,10,16,17],[0,0,1,3,10,11,16,17],[1,0,1,2,3,7,16,17],[0,0,6,7,9,11,13,14],[0,0,6,7,9,11,14,15],[0,0,1,2,4,13,14,17],[0,0,2,4,6,10,11,17],[0,0,1,3,7,8,12,15],[0,0,1,3,11,12,15,16],[1,0,1,2,7,11,14,16],[1,0,1,7,11,12,15,17],[1,0,1,3,7,9,16,17],[1,0,1,3,7,11,16,17],[0,0,2,6,10,13,14,15],[0,0,1,3,7,12,13,16],[0,0,1,7,8,11,12,16],[0,0,1,8,11,12,15,16],[0,0,1,2,4,8,13,17],[1,0,1,3,7,11,12,15],[1,0,1,3,7,9,12,15],[0,0,2,6,10,11,13,17],[1,0,2,6,7,11,12,16],[1,0,1,3,7,12,15,16],[1,0,2,7,10,13,15,16],[1,0,1,2,7,12,13,16],[1,0,2,6,7,11,13,16],[0,0,1,2,10,13,15,16],[0,0,1,7,8,11,13,14],[0,0,1,2,7,10,11,16],[0,0,2,6,7,10,14,15],[0,0,1,3,7,10,12,13],[0,0,1,3,8,9,13,17],[0,0,1,3,8,11,13,17],[1,0,2,6,12,13,15,17],[1,0,2,6,11,12,13,17],[0,0,2,6,11,13,15,17],[1,0,6,8,9,11,13,15],[0,0,1,2,3,10,15,16],[0,0,1,3,9,10,15,16],[0,0,1,3,10,11,15,16],[0,0,1,3,10,12,13,17],[0,0,2,4,6,7,10,14],[0,0,2,4,6,10,14,15],[0,0,1,3,8,12,13,17],[1,0,1,2,3,7,8,16],[1,0,1,2,3,8,15,16],[1,0,1,2,3,8,16,17],[1,0,1,2,7,8,14,16],[1,0,1,2,8,14,15,16],[0,0,3,6,7,10,11,16],[1,0,1,7,10,11,13,15],[0,0,6,7,9,11,13,16],[0,0,2,4,6,10,13,17],[1,0,1,2,8,14,15,17],[1,0,1,2,3,8,15,17],[1,0,1,2,4,7,10,14],[1,0,1,2,7,8,13,14],[1,0,1,2,8,13,14,17],[1,0,2,6,7,8,13,14],[1,0,1,2,7,10,14,16],[1,0,1,3,7,8,9,16],[1,0,1,3,7,8,11,16],[1,0,1,3,8,9,15,16],[1,0,1,3,8,11,15,16],[1,0,1,3,9,12,15,16],[0,0,1,3,11,12,13,17],[0,0,1,3,11,12,16,17],[0,0,1,3,4,7,12,17],[0,0,1,3,7,12,15,17],[0,0,1,3,7,12,16,17],[0,0,2,6,10,11,15,16],[0,0,2,6,10,13,15,16],[1,0,1,3,7,10,12,15],[1,0,1,3,7,12,14,15],[1,0,1,3,8,9,15,17],[1,0,1,3,8,11,15,17],[1,0,1,7,8,9,13,14],[1,0,1,2,7,10,13,16],[0,0,1,3,7,11,12,16],[1,0,1,2,4,7,14,17],[1,0,2,4,6,12,13,17],[0,0,3,6,7,9,14,15],[1,0,1,3,7,9,12,16],[1,0,2,6,7,12,13,16],[1,0,1,7,11,12,13,17],[0,0,1,2,4,7,8,14],[0,0,1,2,4,8,14,15],[0,0,1,2,4,8,14,17],[0,0,1,3,7,8,12,16],[0,0,1,3,8,12,15,16],[0,0,2,4,6,7,8,14],[0,0,2,4,6,8,14,15],[0,0,1,2,4,10,14,17],[0,0,6,9,11,13,15,17],[0,0,1,2,3,7,10,16],[0,0,1,3,7,9,10,16],[0,0,1,3,7,10,11,16],[0,0,1,3,7,10,12,16],[0,0,1,3,9,12,13,17],[0,0,1,3,11,12,15,17],[0,0,1,3,7,12,13,17],[1,0,2,7,10,11,13,16],[0,0,2,6,11,14,15,17],[0,0,1,8,11,13,14,15],[0,0,1,8,11,12,13,15],[0,0,2,4,6,10,14,17],[1,0,1,2,8,13,14,15],[1,0,2,6,8,13,14,15],[0,0,1,3,9,12,16,17],[1,0,1,7,10,11,13,16],[0,0,3,6,10,11,15,16],[0,0,1,3,9,12,15,17]],[[0,0,1,4],[1,0,3,5],[0,0,3,4],[0,0,1,2]],[[1,0,4,6,7],[1,0,4,5,6],[0,0,1,5,7],[1,0,2,4,5],[1,0,2,4,7],[0,0,1,5,6],[1,0,1,2,5],[0,0,1,2,3]],[[0,0,5,7,8,9],[0,0,5,6,7,9],[0,0,5,6,7,8],[0,0,2,5,8,9],[1,0,1,6,7,8],[0,0,1,2,6,8],[0,0,2,5,6,8],[1,0,1,2,6,9],[1,0,2,5,6,9],[1,0,1,6,8,9],[0,0,1,3,8,9],[0,0,1,2,3,6],[0,0,1,3,6,8],[0,0,1,3,6,7],[0,0,1,2,3,4]],[[0,0,6,7,8,9,10],[0,0,6,8,9,10,11],[0,0,3,6,8,10,11],[0,0,3,6,7,8,10],[0,0,1,3,9,10,11],[0,0,1,3,8,10,11],[1,0,1,7,8,9,10],[0,0,6,7,8,9,11],[0,0,1,3,4,7,8],[0,0,1,3,4,7,9],[0,0,1,3,7,8,10],[0,0,1,3,7,9,10],[0,0,3,6,7,9,10],[1,0,1,7,9,10,11],[1,0,1,7,8,9,11],[1,0,1,2,7,9,10],[1,0,2,6,7,9,10],[1,0,2,6,9,10,11],[1,0,1,2,7,10,11],[1,0,2,6,7,10,11],[1,0,2,6,7,9,11],[0,0,1,2,3,4,7],[0,0,1,2,3,7,10],[0,0,1,2,4,7,9],[0,0,1,2,4,7,10],[0,0,2,4,6,7,9],[0,0,1,2,4,10,11],[0,0,2,4,6,9,11],[0,0,3,6,7,8,11],[0,0,1,3,7,8,11],[0,0,1,3,7,9,11],[1,0,1,2,3,4,5],[1,0,1,2,3,7,11]]]
+</script><script>const $=q=>document.querySelector(q),cv=$('#view'),panel=$('aside'),bar=$('.bar')
+const paths=[
+'M3 8h6V2h6v6h6v6h-6v8H9v-8H3z M9 8v6h6V8z',
+'M12 2 3 7v10l9 5 9-5V7z M1 14l10-6 12 5-10 6z',
+'M4 3v17h17M8 20v-4h-4M9 10l9-6M12 14l9-6',
+'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 17h.01',
+'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',
+'M5 12h14','M5 12h14M12 5v14','M3 4v6h6M3 10a9 9 0 1 1 1 7',
+'M8 14V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 7-7 7H11q-3 0-5-4l-3-6q1-3 5 2',
+'M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 21h4',
+'M6 4v16l14-8z','M4 5h16v14H4z M4 5l8 7 8-7']
+const icon=i=>'<svg viewBox="0 0 24 24" stroke="currentColor" fill="'+(i===10?'currentColor':'none')+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+const palette={blue:215,cyan:188,green:156,purple:259,orange:31,pink:337},marks=['#ffb51b','#12ba90','#9460ec'],names=['展開圖','剖面圖','平行與垂直']
+let id=0,mode=0,s,net,idx=0,t=0,yaw,pitch,zoom,anim,cut=0,tilt=0,az=0,edge=false,pick=-1,hits=[],lines=[],last,move
+const btn=(txt,fn,a=false)=>{let b=document.createElement('button');b.innerHTML=txt;b.onclick=fn;b.classList.toggle('active',a);return b}
+function reset(){yaw=-.6;pitch=.43;zoom=1;draw()}
+function curvedNet(){
+let {h,n,pyr}=s,L=hypot(1,h),alpha=Math.atan(1/h),beta=alpha+t*(pi/2-alpha),ang=beta-alpha
+function point(i,y){let u=(i/n-.5)*2*pi
+if(!pyr){let k=1-t;return [k?sin(u*k)/k:u,y,1+(k?(cos(u*k)-1)/k:0)]}
+let v=u/(L*sin(beta)),d=L*sin(beta)
+return add([0,h/2,0],rot([d*sin(v),-L*cos(beta),d*cos(v)],[1,0,0],ang))}
+let bottom=range(n+1).map(i=>point(i,-h/2)),top=range(n+1).map(i=>point(i,h/2))
+let cap=sign=>range(n).map(i=>add([0,sign*h/2,1],rot([sin(2*pi*i/n),0,cos(2*pi*i/n)-1],[1,0,0],sign*t*(pyr?pi/2-alpha:pi/2))))
+return [cap(-1),...range(n).map(i=>pyr?[bottom[i],bottom[i+1],[0,h/2,0]]:[bottom[i],bottom[i+1],top[i+1],top[i]]),...(pyr?[]:[cap(1)])]
+}
+function clipping(S){
+let m=[sin(tilt)*cos(az),cos(tilt),sin(tilt)*sin(az)],vals=S.v.map(v=>dot(m,v)),lo=Math.min(...vals),hi=Math.max(...vals),d=lo+(hi-lo)*(1+cut)/2,X=unit(cross(m,abs(m[2])>.999?[1,0,0]:[0,0,1])),Y=cross(m,X)
+if(!S.n)return {m,d:cut,X,Y}
+let points=[],f=S.f.map(face=>{let a=[]
+face.forEach((u,i)=>{let v=face[(i+1)%face.length],x=vals[u]-d,y=vals[v]-d
+if(x<=1e-8)a.push(S.v[u])
+if(abs(x)<1e-8)points.push(S.v[u])
+if(x*y<0){let p=add(S.v[u],mul(sub(S.v[v],S.v[u]),x/(x-y)));a.push(p);points.push(p)}
+});return a})
+let c=avg(points),angle=p=>Math.atan2(dot(sub(p,c),Y),dot(sub(p,c),X))
+points=points.filter((v,i)=>!points.slice(0,i).some(u=>len(sub(u,v))<1e-6)).sort((a,b)=>angle(a)-angle(b))
+return {f,points,X,Y,m,d}
+}
+function sectionLabel(a){
+if(!s.n||s.curved&&tilt===0)return '圓形'
+if(s.curved){
+if(tilt===pi/2)return s.pyr?(cut===0?'三角形':'曲線與直線圍成的圖形'):'長方形'
+let base=a.some(p=>abs(p[1]+s.h/2)<1e-6),top=a.some(p=>abs(p[1]-s.h/2)<1e-6)
+return base||top?'曲線與直線圍成的圖形':'橢圓形'}
+if(a.length===4){let e=a.map((p,i)=>sub(p,a[(i+1)%4])),parallel=i=>len(cross(e[i],e[i+2]))<1e-6
+if(parallel(0)&&parallel(1)){let eq=abs(len(e[0])-len(e[1]))<1e-5;return abs(dot(e[0],e[1]))<1e-5?eq?'正方形':'長方形':eq?'菱形':'平行四邊形'}
+if(parallel(0)||parallel(1))return '梯形'}
+return '〇一二三四五六七八九十'[a.length]+'角形'
+}
+function showSection(C){
+let a=s.n?C.points.map(p=>[dot(p,C.X),dot(p,C.Y)]):range(120).map(i=>mul([cos(i*pi/60),sin(i*pi/60)],sqrt(1-C.d**2)))
+let {center,size}=bounds(a),k=113/Math.max(2.6,...size)
+$('#cross').innerHTML='<polygon fill="#ffce8c" stroke="#ed771d" stroke-width="2.5" points="'+a.map(p=>add([120,70],mul(sub(p,center),k)).join(',')).join(' ')+'"/>'
+$('#answer').textContent=sectionLabel(C.points)
+}
+function bounds(p){let l=p[0].map((_,j)=>Math.min(...p.map(a=>a[j]))),h=p[0].map((_,j)=>Math.max(...p.map(a=>a[j])));return {center:avg([l,h]),size:sub(h,l)}}
+function relation(i){
+if(mode!==2||pick<0)return -1
+if(i===pick)return 0
+if(!edge&&s.curved&&i!==0&&i!==s.n+1)return -1
+let a=edge?s.edges[i].d:s.N[i],b=edge?s.edges[pick].d:s.N[pick],v=abs(dot(a,b))
+return v>.999999?1:v<1e-6&&(!edge||s.edges[i].w.some(k=>s.edges[pick].w.includes(k)))?2:-1
+}
+function draw(target=cv,S=s,mini=false){
+if(!S)return
+let g=target.getContext('2d'),w=mini?60:target.clientWidth,h=mini?53:target.clientHeight,r=mini?3:Math.min(2,devicePixelRatio)
+target.width=w*r;target.height=h*r;g.scale(r,r)
+let u=mini||mode?0:t,A=mini?-.57:yaw+.6*u+(net?.turn?pi/2:0)*u,P=mini?.43:pitch+(pi/2-.43)*u
+if(S.curved&&u)P=pitch-(.43-(S.pyr?Math.atan(1/S.h):0))*u
+let trans=([x,y,z])=>{let v=z*cos(A)-x*sin(A);return [x*cos(A)+z*sin(A),v*sin(P)-y*cos(P),v*cos(P)+y*sin(P)]}
+let C=!mini&&mode===1?clipping(S):null,H=palette[shapes[shapes.findIndex(q=>q[0]===S.name)][3]],F=S.n?(u?S.curved?curvedNet():unfold(S,net.tree,u):S.f.map(f=>f.map(i=>S.v[i]))):[],B=S.n?bounds(F.flat().map(trans)):{center:[0,0,0],size:[2,2]}
+let k=mini?Math.min(52/B.size[0],47/B.size[1]):Math.min(w*(u?.84:.73)/B.size[0],(h-(w<550?96:80))*(.77+.16*u)/B.size[1])*zoom
+let x=w/2,y=h/2+(mini?0:w<550?16:6),project=p=>{let [a,b,c]=sub(trans(p),B.center);return [x+k*a,y+k*b,c]}
+function path(q,fill,stroke,width=1.6,dash=[]){
+if(!q.length)return;g.beginPath();q.forEach(([x,y])=>g.lineTo(x,y));if(q.length>2)g.closePath();g.lineJoin='round';g.lineCap='round';g.setLineDash(dash)
+if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.lineWidth=width;g.strokeStyle=stroke;g.stroke()}}
+function oval(x,y,a,b,style){g.beginPath();g.ellipse(x,y,a,b,0,0,2*pi);g.fillStyle=style;g.fill()}
+if(!mini){hits=[];lines=[]
+if(u<.7){let b=k*B.size[1]/2,gr=g.createRadialGradient(x,y+b,0,x,y+b,k*B.size[0]*.58);gr.addColorStop(0,'#3874ce2b');gr.addColorStop(1,'#407ede00');g.save();g.translate(0,(y+b)*.87);g.scale(1,.13);oval(x,y+b,k*B.size[0]*.58,k*B.size[0]*.58,gr);g.restore()}
+if(C)showSection(C)}
+let ink='hsl('+H+' 78% 39%)',orange='#ed711a'
+if(!S.n){
+let gr=g.createRadialGradient(x-k*.38,y-k*.45,0,x,y,k);['#ccf5ff','#67c6ff','#368bfa','#205bd9'].forEach((c,i)=>gr.addColorStop([0,.4,.8,1][i],c));oval(x,y,k,k,gr)
+if(C){
+let [nx,ny,nz]=trans(C.m),pixels=g.getImageData(0,0,target.width,target.height),buf=pixels.data
+for(let j=Math.max(0,Math.floor((y-k)*r));j<Math.min(target.height,(y+k)*r);j++){
+let b=(j/r-y)/k
+for(let i=Math.max(0,Math.floor((x-k)*r));i<Math.min(target.width,(x+k)*r);i++){
+let a=(i/r-x)/k,z=1-a*a-b*b
+if(z>=0&&a*nx+b*ny+sqrt(z)*nz>C.d)buf[4*(j*target.width+i)+3]=35
+}}
+g.putImageData(pixels,0,0)
+let a=range(160).map(i=>project(add(mul(C.m,C.d),mul(add(mul(C.X,cos(i*pi/80)),mul(C.Y,sin(i*pi/80))),sqrt(1-C.d*C.d)))))
+path(a,nz>=0?'#ffbb62':'#ffbb62ab',orange,2)}
+return}
+let faces=(C?C.f:F).map((p,i)=>({q:p.map(project),i,front:u||trans(S.N[i])[2]>1e-7})).filter(o=>o.q.length>=3).sort((a,b)=>avg(a.q)[2]-avg(b.q)[2])
+let reveal=!mini&&mode===2&&!edge&&pick>=0
+function paint({q,i}){
+let r=mini||edge?-1:relation(i),N=trans(S.N[i]),light=u?66+14*u:62+N[2]*8-N[0]*15-N[1]*18
+if(i===0||i===S.n+1)light=u?83:83
+let gr=g.createLinearGradient(0,y-h*.4,0,y+h*.4)
+for(let j of [0,1])gr.addColorStop(j,'hsl('+H+' 95% '+Math.min(93,light+(j?-6:5))+'%)')
+let side=S.curved&&i>0&&i<=S.n
+g.globalAlpha=reveal?.78:1
+path(q,marks[r]||gr,side?gr:ink,side?1:mini?1:1.9)
+g.globalAlpha=1
+if(!mini)hits.push({q,i})
+}
+if(C){g.globalAlpha=.1;for(let face of F)path(face.map(project),'#569bf0',S.curved?null:ink);g.globalAlpha=1;faces.filter(o=>!o.front).forEach(paint);if(trans(C.m)[2]<0)path(C.points.map(project),'#ffbe6b',orange,2)}
+faces.filter(o=>o.front).forEach(paint)
+if(!u&&!C&&!mini&&!S.curved){
+S.edges.forEach((e,i)=>{let q=e.w.map(j=>project(S.v[j])),hidden=[e.i,e.j].every(j=>trans(S.N[j])[2]<=0),r=edge?relation(i):-1
+if(hidden||r>=0)path(q,null,marks[r]||'#1749a2a6',r>=0?6:1.7,hidden?[6,6]:[])
+if(!hidden)lines.push({i,q})})
+}
+if(S.curved&&!C){
+for(let i of [0,...(S.pyr?[]:[S.n+1])]){
+let q=F[i].map(project)
+if(u||trans(S.N[i])[2]>0)path(q,null,ink,mini?1:1.8)
+else if(!mini)path(q,null,ink,1.3,[4,5])
+}
+for(let i=1;i<=S.n;i++){
+let next=i===S.n?1:i+1
+if(!u&&(trans(S.N[i])[2]>0)!==(trans(S.N[next])[2]>0)||u&&i===S.n)path(F[i].slice(1,3).map(project),null,ink,mini?1:1.8)
+if(u){let q=F[i].map(project);path(q.slice(0,2),null,ink);if(!S.pyr)path(q.slice(2),null,ink);if(i===1)path([q[0],q.at(-1)],null,ink)}
+}}
+if(u&&!S.curved&&u>.98)for(let e of net.tree){let q=e.w.map(j=>project(F[e.i][S.f[e.i].indexOf(j)]));path(q,null,'#c2ddff',3);path(q,null,ink,1.8,[6,5])}
+if(C)path(C.points.map(project),trans(C.m)[2]>=0?'#ffbf6b':'#ffbe6bbd',orange,2.5)
+}
+function note(title,text){return '<div class="note">'+icon(9)+'<div><b>'+title+'</b>'+text+'</div></div>'}
+function choose(i){idx=i
+if(!s.curved){let [turn,...a]=patterns[id][i],tree=a.map(j=>s.edges[j]);net={turn,tree};return unfold(s,tree,1)}
+net=null}
+function thumb(f){
+let a=f.map(q=>q.map(([x,y,z])=>net.turn?[z,-x]:[x,z])),{center,size}=bounds(a.flat()),k=Math.min(70/size[0],46/size[1])
+return '<svg viewBox="0 0 74 50">'+a.map((q,i)=>'<polygon points="'+q.map(v=>add([37,25],mul(sub(v,center),k)).join(',')).join(' ')+'" fill="'+(i===0||i===s.n+1?'#78b4ff':'#c5dfff')+'" stroke="#2872de" stroke-width="1.2" stroke-linejoin="round"/>').join('')+'</svg>'}
+function progress(){if(!$('#fold'))return
+$('#fold').value=t*100;$('#go').innerHTML=icon(t>.5?7:10)+(t>.5?'摺回':'展開')+s.name;draw()}
+function play(end=t>.5?0:1){
+cancelAnimationFrame(anim);let start=performance.now(),a=t
+function step(now){let f=Math.min(1,(now-start)/1050);t=a+(end-a)*(.5-.5*cos(f*pi));progress();if(f<1)anim=requestAnimationFrame(step)}
+anim=requestAnimationFrame(step)}
+function slider(id,label,a,b,min,max,value){return '<label class="group slider">'+a+'<input type="range" aria-label="'+label+'" id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'">'+b+'</label>'}
+function options(list,selected,fn){let d=document.createElement('div');d.className='options group';list.forEach((v,i)=>d.append(btn(v,()=>fn(i),i===selected)));panel.append(d)}
+function render(){
+cancelAnimationFrame(anim);s=solid(id);t=0;pick=-1;edge=false;cut=tilt=az=0;choose(0)
+$('#tray').childNodes.forEach((b,i)=>b.classList.toggle('active',id===i));$('#modes').childNodes.forEach((b,i)=>b.classList.toggle('active',mode===i))
+$('h1').textContent=s.name;$('#stats').textContent=s.curved?['2 個平面・1 個曲面','1 個平面・1 個曲面','1 個曲面'][id-10]:s.f.length+' 個面 ・ '+s.edges.length+' 條邊 ・ '+s.v.length+' 個頂點'
+$('.tip').innerHTML=icon(8)+'拖曳旋轉'+(!mode&&s.n?'　·　點擊圖形展開或摺回':mode===2&&s.n?'　·　點選圖形觀察關係':'')
+panel.innerHTML=bar.innerHTML=''
+if(!mode&&s.n){
+bar.innerHTML='<button class="primary" id="go"></button>'+slider('fold','展開程度','立體','平面',0,100,0)
+$('#go').onclick=()=>play();$('#fold').oninput=e=>{cancelAnimationFrame(anim);t=+e.target.value/100;progress()}
+if(!s.curved){
+panel.innerHTML='<div class="row"><h2>選擇展開圖</h2><span class="count">共 '+patterns[id].length+' 種</span></div><div class="muted">點縮圖展開。旋轉或翻面後重合算同一種。</div><div class="gallery"></div>'+note('想一想',id===0?'摺回正方體後，哪兩個正方形會變成相對的面？':id===3?'這個四角柱的底面是正方形，高比底邊長。哪些面可以當底面？':s.pyr?'展開後，所有三角形都一定連著底面嗎？':'找找看，哪兩個面是全等且平行的底面？')
+patterns[id].forEach((_,i)=>{let b=btn(thumb(choose(i))+'<span>'+(i+1)+'</span>',()=>{let gallery=$('.gallery');gallery.querySelector('.active').classList.remove('active');b.classList.add('active');choose(i);t=0;reset();play(1)},!i);b.ariaLabel='第 '+(i+1)+' 種展開圖';$('.gallery').append(b)});choose(0)
+}else panel.innerHTML='<h2>沿著側面剪開</h2><p>'+(s.pyr?'圓錐的側面攤平是扇形，底面是圓形。':'圓柱的側面沿著高剪開，攤平是長方形。兩個底面是相同大小的圓。')+'</p><div class="grow"></div>'+note('想一想',s.pyr?'扇形的弧長，和底面圓周長有什麼關係？':'把底面沿著長方形的長邊滾一圈，會剛好滾到哪裡？')
+}else if(mode===1){
+panel.innerHTML='<h2>切割方向</h2>'
+options(['橫切','直切','斜切'],0,i=>{tilt=[0,pi/2,pi/4][i];az=i===2?pi/4:0;cut=0;$('#pos').value=0;$('#angle').value=tilt*180/pi;$('#az').value=az*180/pi;refresh()})
+panel.insertAdjacentHTML('beforeend','<div>'+slider('angle','傾斜角度','傾斜','<b id="deg"></b>',0,90,0)+slider('az','旋轉切面','方向','<b id="dir"></b>',0,359,0)+'</div><div class="row"><h2>剖面正視圖</h2><b id="answer" style="color:#be530c"></b></div><svg id="cross" viewBox="0 0 240 140"></svg>'+note('試試看',!s.n?'球怎麼切都是圓。切面移到哪裡，圓才會最大？':'移動切面，觀察橘色剖面的形狀和大小會怎麼變。'))
+bar.innerHTML=slider('pos','切面位置','移動切面','',-94,94,0)+'<button>回到中間</button>'
+function refresh(){$('#deg').textContent=$('#angle').value+'°';$('#dir').textContent=$('#az').value+'°';$('.options').childNodes.forEach((b,i)=>b.classList.toggle('active',i===(tilt===0?0:tilt===pi/2?1:2)));draw()}
+$('#angle').oninput=e=>{tilt=e.target.value*pi/180;refresh()};$('#az').oninput=e=>{az=e.target.value*pi/180;refresh()};$('#pos').oninput=e=>{cut=e.target.value/100;draw()};$('.bar button').onclick=()=>{cut=0;$('#pos').value=0;draw()};refresh()
+}else if(mode===2&&s.n){
+panel.innerHTML='<h2>觀察平行與垂直</h2>'
+if(!s.curved)options(['選面','選邊'],0,i=>{edge=!!i;pick=-1;$('.options').childNodes.forEach((b,j)=>b.classList.toggle('active',j===i));report()})
+panel.insertAdjacentHTML('beforeend','<div id="result"></div><div class="grow"></div><div id="why"></div>')
+bar.innerHTML='<span id="guide"></span><button>清除選取</button>';$('.bar button').onclick=()=>{pick=-1;report()};report()
+}else{
+panel.innerHTML='<h2>球的表面</h2><p>球只有一個曲面，沒有平面、直邊或頂點。</p><p>'+(mode?'找不到可以互相平行或垂直的平面。':'想像把橘子皮剝開。整片球面如果不能拉長或壓縮，就無法完整攤平，所以球沒有精確的平面展開圖。')+'</p><div class="grow"></div>'+note('想一想','如果切的位置沒有經過球心，切出來的還是圓嗎？')
+bar.append(btn('切開球看看',()=>{mode=1;render()}))}
+reset();if(!mode&&s.n)progress()
+}
+function report(){
+let word=edge?'邊':'面',counts=[0,0,0]
+if(pick>=0)(edge?s.edges:s.f).forEach((_,i)=>{let r=relation(i);if(r>=0)counts[r]++})
+$('#guide').textContent=pick<0?s.curved?'請點選圓形底面':'請點選一'+(edge?'條邊':'個面'):'旋轉圖形，看看背面'
+$('#result').innerHTML=['選取的'+word,'平行的'+word,'垂直的'+word].map((v,i)=>'<div class="row legend"><span><i class="swatch" style="background:'+marks[i]+'"></i>'+v+'</span><b>'+(pick<0?'—':counts[i])+'</b></div>').join('')
+$('#why').innerHTML=note('觀察重點',s.curved?'只比較平面。曲面不列入平行、垂直的判斷。':edge?'平行的邊方向相同。垂直的邊必須相交，而且夾角是直角。':'平行的面延伸後也不會相交。垂直的面相交處形成直角。')
+draw()}
+names.forEach((v,i)=>$('#modes').append(btn(icon(i)+v,()=>{mode=i;render()})))
+shapes.forEach(([name],i)=>{let b=btn('<canvas></canvas>'+name,()=>{id=i;render()});b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',i);$('#tray').append(b);draw(b.firstChild,solid(i),true)})
+cv.ondragover=e=>e.preventDefault();cv.ondrop=e=>{e.preventDefault();let i=+e.dataTransfer.getData('text/plain');if(shapes[i]){id=i;render()}}
+function clicked(x,y){
+if(!mode&&s.n){play();return}
+if(mode!==2||!s.n)return
+if(edge){let d=19;for(let {q:[a,b],i} of lines){let v=sub(b.slice(0,2),a),p=sub([x,y],a),z=len(sub(p,mul(v,Math.max(0,Math.min(1,dot(p,v)/dot(v,v))))));if(z<d){d=z;pick=i}}}
+else for(let {q,i} of hits.slice().reverse()){let inside=false;q.forEach(([u,v],j)=>{let [a,b]=q[(j+1)%q.length];if((v>y)!==(b>y)&&x<(a-u)*(y-v)/(b-v)+u)inside=!inside});if(inside){pick=s.curved&&i!==0&&i!==s.n+1?-1:i;break}}
+report()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY];move=0}
+cv.onpointermove=e=>{if(!last)return;let a=[e.clientX,e.clientY],d=sub(a,last);move+=len(d);last=a;if(move>4){yaw+=d[0]*.01;pitch+=d[1]*.01;draw()}}
+cv.onpointercancel=()=>last=null;cv.onpointerup=e=>{if(last&&move<=4)clicked(e.offsetX,e.offsetY);last=null}
+;['縮小','放大','重設視角'].forEach((name,i)=>{let b=btn(icon(i+5),()=>{if(i===2)reset();else{zoom=Math.max(.45,Math.min(2.6,zoom*(i?1.2:1/1.2)));draw()}});b.title=b.ariaLabel=name;$('.tools').append(b)})
+$('#help').innerHTML=icon(3)+'使用說明';$('#help').onclick=()=>$('dialog').showModal()
+$('#screen').innerHTML=icon(4)+'全螢幕';$('#screen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>document.body.classList.toggle('focus'));else document.body.classList.toggle('focus')}
+render();new ResizeObserver(()=>draw()).observe(cv)
+</script></body></html>
